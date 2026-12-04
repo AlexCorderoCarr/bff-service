@@ -1,132 +1,115 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Indicadores Económicos de Chile
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## Taller de Desarrollo Frontend & Backend for Frontend (BFF)
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Universidad Técnica Federico Santa María.
 
-## Description
+## Integrantes
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+| Nombre completo |
+|---|
+| [Alex Patricio Cordero Carreño] |
 
-## Project setup
+## Descripción
 
-```bash
-$ npm install
-```
+Aplicación web desarrollada para consultar indicadores económicos de Chile mediante una arquitectura desacoplada compuesta por un frontend React 19 y un Backend for Frontend implementado en NestJS con TypeScript.
 
-## Compile and run the project
+La fuente externa seleccionada es mindicador.cl, cuyo endpoint público es https://mindicador.cl/api.
 
-```bash
-# development
-$ npm run start
+## Arquitectura
 
-# watch mode
-$ npm run start:dev
+El frontend utiliza React 19, Vite, Material UI, Bootstrap Grid y Utilities, React Router, Axios, Dayjs y Context API.
 
-# production mode
-$ npm run start:prod
-```
+El BFF utiliza NestJS, TypeScript, HttpService, Axios y ConfigModule. Implementa DTOs diferenciados, un Mapper puro y mecanismos de resiliencia.
 
-## Run tests
+Flujo de comunicación:
 
-```bash
-# unit tests
-$ npm run test
+React → bffClient → BFF NestJS → API pública.
 
-# e2e tests
-$ npm run test:e2e
+El frontend no realiza peticiones directas a la API externa.
 
-# test coverage
-$ npm run test:cov
-```
+## Repositorios
 
-## Deployment
+- Backend: [URL del repositorio GitHub bff-service].
+- Frontend: [URL del repositorio GitHub frontend-client].
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## Requisitos
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- Node.js 22.12 o superior dentro de la rama 22.
+- npm.
+- Git.
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+## Instalación del BFF
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+1. Clonar el repositorio backend.
+2. Ingresar a la carpeta bff-service.
+3. Ejecutar `npm ci`.
+4. Crear el archivo `.env` utilizando `.env.example` como referencia.
+5. Ejecutar `npm run start:dev`.
 
-## Observability
+Variables de entorno:
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
+- PORT=3000
+- FRONTEND_ORIGIN=http://localhost:5173
+- EXTERNAL_API_URL=https://mindicador.cl/api
+- API_TIMEOUT=5000
 
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
+Endpoint REST: GET http://localhost:3000/api/indicators
 
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
+## Instalación del frontend
 
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+1. Clonar el repositorio frontend.
+2. Ingresar a la carpeta frontend-client.
+3. Ejecutar `npm ci`.
+4. Ejecutar `npm run dev`.
+5. Abrir http://localhost:5173.
 
-```bash
-$ npx @nestjs/observe link
-```
+Ambos servicios deben mantenerse ejecutándose simultáneamente.
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+## Rutas de navegación
 
-Or do it by hand:
+- `/`: presentación del proyecto, arquitectura e integrantes.
+- `/implementacion`: consulta de indicadores, búsqueda, filtros, tarjetas, tabla paginada y diálogos de detalle.
 
-```bash
-$ npm install @nestjs/observe
-```
+## Resiliencia
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+El BFF captura errores de conexión, respuestas HTTP fallidas, timeouts y respuestas sin indicadores válidos.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+Si existen datos previamente recuperados, devuelve la última respuesta válida almacenada en memoria. En caso contrario, devuelve un arreglo vacío estructurado.
 
-## Resources
+La respuesta degradada contiene `isFallback: true` y mantiene el contrato del DTO cliente.
 
-Check out a few resources that may come in handy when working with NestJS:
+## Prueba de fallback
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+1. Detener el BFF.
+2. Cambiar temporalmente EXTERNAL_API_URL a http://127.0.0.1:65534.
+3. Reiniciar el BFF.
+4. Consultar http://localhost:3000/api/indicators.
+5. Verificar que la respuesta HTTP sea 200 y que isFallback sea true.
+6. Presionar Actualizar datos desde el frontend.
+7. Comprobar la aparición de la alerta de modo degradado.
+8. Restaurar la URL original y reiniciar el BFF.
 
-## Support
+El archivo `test/mock-api.cjs` permite simular adicionalmente errores HTTP 503, timeouts y respuestas inválidas.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## Verificación de arquitectura
 
-## Stay in touch
+Desde las herramientas de desarrollo del navegador, seleccionar Network y Fetch/XHR.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Al actualizar los datos, comprobar que la petición se dirige exclusivamente a http://localhost:3000/api/indicators.
 
-## License
+## Compilación
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Ejecutar `npm run build` dentro de cada repositorio para comprobar la compilación de ambos proyectos.
+
+## Referencias técnicas
+
+- React: https://react.dev/
+- NestJS: https://docs.nestjs.com/
+- Material UI: https://mui.com/
+- Vite: https://vite.dev/
+- React Router: https://reactrouter.com/
+- Axios: https://axios-http.com/
+- Dayjs: https://day.js/
+- Bootstrap: https://getbootstrap.com/
+- API pública: https://mindicador.cl/
